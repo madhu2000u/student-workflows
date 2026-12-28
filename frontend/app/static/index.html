@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Student Data Viewer</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Student Data Viewer</h1>
+        <span id="connBadge" class="badge badge-warn">Connecting…</span>
+      </div>
+      <form id="searchForm" class="search-form">
+        <div class="search-wrap">
+          <input id="searchInput" type="text" placeholder="Search name or Cmp ID (e.g. Arjun or 74832)" autocomplete="off" />
+          <div id="searchResults" class="search-results hidden" role="listbox"></div>
+        </div>
+        <button type="submit">Lookup</button>
+      </form>
+    </header>
+
+    <main id="mainCard" class="card empty-state">
+      <div class="empty-inner">
+        <div class="empty-icon">▣</div>
+        <h2>Waiting for barcode scan</h2>
+        <p>Tap <strong>Scan ID</strong> below to scan a student's barcode, or look up a <strong>Cmp ID</strong> above.</p>
+      </div>
+    </main>
+
+    <section class="history-section">
+      <div class="section-header">
+        <h3>Recent Scans</h3>
+        <span id="historyCount" class="muted">0 scans</span>
+      </div>
+      <div id="historyList" class="history-list">
+        <p class="muted">No scans yet in this session.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Fixed bottom Scan ID bar -->
+  <div class="scan-bar">
+    <button id="scanIdBtn" type="button" class="scan-btn">
+      <span class="scan-icon" aria-hidden="true">▣</span>
+      Scan ID
+    </button>
+  </div>
+
+  <!-- Camera Scanner Modal -->
+  <div id="scannerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="scannerTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="scannerTitle">Scan Student ID</h2>
+        <button id="closeScannerBtn" type="button" class="close-btn" aria-label="Close scanner">✕</button>
+      </div>
+      <div id="reader" class="scanner-reader"></div>
+      <p id="scannerStatus" class="scanner-status">Starting camera…</p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
